@@ -1,0 +1,16 @@
+/* R1: the film strip that explains "the site is one video, scroll is the playhead" */
+.strip { position: absolute; left: 0; top: 0; width: 1080px; height: 608px; background: #08090d; overflow: hidden; }
+.strip .hd { position: absolute; left: 40px; right: 40px; top: 30px; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 22px; letter-spacing: .14em; text-transform: uppercase; color: #8f8b83; }
+.strip .hd b { color: var(--acc); font-weight: 500; }
+.strip .reel { position: absolute; left: 0; top: 92px; height: 262px; }
+.strip .fr { position: absolute; top: 24px; width: 380px; height: 214px; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1.5px rgba(255,255,255,.12); }
+.strip .fr img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.strip .sp { position: absolute; height: 12px; border-radius: 3px; background: #23242a; width: 18px; }
+.strip .ph { position: absolute; left: 539px; top: 80px; width: 2px; height: 290px; background: var(--acc); }
+.strip .ph::before { content: ''; position: absolute; left: -9px; top: -2px; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 14px solid var(--acc); }
+.strip .line { position: absolute; left: 60px; right: 60px; top: 404px; text-align: center; font-family: var(--serif); font-style: italic; font-size: 50px; line-height: 1.12; color: #f3efe6; }
+.strip .ft { position: absolute; left: 40px; right: 40px; bottom: 30px; display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 22px; letter-spacing: .14em; text-transform: uppercase; color: #8f8b83; }
+.strip .mouse { display: inline-flex; align-items: center; gap: 14px; }
+.strip .mouse i { position: relative; width: 26px; height: 40px; border-radius: 13px; box-shadow: inset 0 0 0 2px #cfcac0; }
+.strip .mouse i::after { content: ''; position: absolute; left: 11px; top: var(--w, 8px); width: 4px; height: 9px; border-radius: 2px; background: var(--acc); }
+.strip .cnt b { color: #fff; font-weight: 500; }

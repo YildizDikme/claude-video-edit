@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Topic reel · Şirketler çalışan kodu neden değiştiriyor?</title>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+<div id="cam">
+
+  <!-- ===== KANCA ===== -->
+  <div id="sHook" class="scn">
+    <div id="hk" class="kicker">6 dev şirket <span class="acc">·</span> aynı karar</div>
+    <div id="hT" class="hookT"></div>
+  </div>
+
+  <!-- ===== şirket şeridi (S1–S7) ===== -->
+  <div id="strip">
+    <div class="sk kicker">Çalışan kodu yeniden yazanlar</div>
+    <div class="sn mono"><span id="snN">1</span>/6</div>
+    <div class="tiles" id="tiles"></div>
+  </div>
+
+  <!-- S1 Microsoft -->
+  <div id="s1" class="scn co">
+    <div class="coH"><div class="coL" id="l1"></div><div><div class="coN">Microsoft</div><div class="coS mono">TypeScript derleyicisi</div></div></div>
+    <div class="mig" id="m1"><div class="pl from" id="m1a"></div><div class="arw">→</div><div class="pl to" id="m1b"></div></div>
+    <div class="race" id="race">
+      <div class="rk kicker">Derleme hızı</div>
+      <div class="rr"><div class="rl">TypeScript</div><div class="rt"><i id="rb0"></i></div><div class="rv mono">1×</div></div>
+      <div class="rr hot"><div class="rl">Go</div><div class="rt"><i id="rb1"></i></div><div class="rv mono"><span id="rv1">1</span>×</div></div>
+      <div class="big10"><span id="b10">10</span> kat daha hızlı</div>
+    </div>
+    <div class="srcC mono" id="src1">Kaynak: Microsoft · TypeScript 7.0 duyurusu</div>
+  </div>
+
+  <!-- S2 GitHub Copilot -->
+  <div id="s2" class="scn co">
+    <div class="coH"><div class="coL" id="l2"></div><div><div class="coN">GitHub Copilot</div><div class="coS mono">arkasındaki derleyici</div></div></div>
+    <div class="mig" id="m2"><div class="pl from" id="m2a"></div><div class="arw">→</div><div class="pl to" id="m2b"></div></div>
+    <div class="code ed" id="ed2"><div class="bar"><i></i><i></i><i></i><span id="fn2">compile.ts</span></div><div id="cd2" class="cdb"></div></div>
+  </div>
+
+  <!-- S3 OpenAI Codex -->
+  <div id="s3" class="scn co">
+    <div class="coH"><div class="coL" id="l3"></div><div><div class="coN">OpenAI</div><div class="coS mono">Codex CLI</div></div></div>
+    <div class="mig" id="m3"><div class="pl from" id="m3a"></div><div class="arw">→</div><div class="pl to" id="m3b"></div></div>
+    <div class="term" id="tm3"><div class="bar"><i></i><i></i><i></i><span>terminal</span></div>
+      <div class="tl" id="t3a"><span class="pr">$</span> <span id="t3aT">npm install -g @openai/codex</span></div>
+      <div class="tl warn" id="t3b">⚠ Önce Node.js kurulu olmalı</div>
+      <div class="tl" id="t3c"><span class="pr">$</span> <span id="t3cT">codex</span></div>
+      <div class="tl ok" id="t3d">✓ Tek dosya · Node gerekmez</div>
+    </div>
+  </div>
+
+  <!-- S4 Google Android -->
+  <div id="s4" class="scn co">
+    <div class="coH"><div class="coL" id="l4"></div><div><div class="coN">Google · Android</div><div class="coS mono">yeni yazılan kod</div></div></div>
+    <div class="mig" id="m4"><div class="pl from" id="m4a"></div><div class="arw">→</div><div class="pl to" id="m4b"></div></div>
+    <div class="chart" id="ch4"><div class="cw" id="cw4"><img src="../shared/src/android-code.png" alt=""></div><div class="hl" id="hl4"></div><div class="hlT" id="hlT4">2025: yeni Rust kodu C++'ı geçti</div></div>
+    <div class="srcC mono" id="src4">Kaynak: Google · Android yeni kod (Rust / C++)</div>
+  </div>
+
+  <!-- S5 Ubuntu -->
+  <div id="s5" class="scn co">
+    <div class="coH"><div class="coL" id="l5"></div><div><div class="coN">Ubuntu</div><div class="coS mono">en temel komut satırı araçları</div></div></div>
+    <div class="mig" id="m5"><div class="pl from" id="m5a"></div><div class="arw">→</div><div class="pl to" id="m5b"></div></div>
+    <div class="term" id="tm5"><div class="bar"><i></i><i></i><i></i><span>ubuntu ~ $</span></div>
+      <div class="cmds" id="cmds"></div>
+    </div>
+  </div>
+
+  <!-- S6 Bun -->
+  <div id="s6" class="scn co">
+    <div class="rain" id="rain"></div>
+    <div class="coH"><div class="coL" id="l6"></div><div><div class="coN">Bun</div><div class="coS mono">JavaScript çalıştırıcısı</div></div></div>
+    <div class="bigN" id="bigN"><span id="n535">0</span></div>
+    <div class="bigL kicker">satır kod</div>
+    <div class="cal" id="cal"><div class="ct mono">GÜN</div><div class="cn" id="calN">1</div></div>
+    <div class="calL" id="calL"><b>11 günde</b><br>başka bir dile çevrildi</div>
+    <div class="mig" id="m6"><div class="pl from" id="m6a"></div><div class="arw">→</div><div class="pl to" id="m6b"></div></div>
+  </div>
+
+  <!-- S7–S8 yüz + başlık -->
+  <div id="s7" class="scn">
+    <div id="t7" class="t7"></div>
+  </div>
+
+  <!-- S9 tipli dil ne demek -->
+  <div id="s9" class="scn">
+    <div class="qBig" id="q9"><div class="q1">Tipli dil</div><div class="q2 acc">ne demek?</div></div>
+    <div class="qMark" id="qM">?</div>
+  </div>
+
+  <!-- S10a form -->
+  <div id="s10" class="scn">
+    <div class="kicker k10">Örnek <span class="acc">·</span> kayıt formu</div>
+    <div class="form" id="form">
+      <div class="fr" id="f1"><div class="fl">Yaş</div><div class="fi" id="fi1"><span id="fi1T"></span><i class="caret" id="car1"></i></div><div class="fb n">sayı · number</div></div>
+      <div class="fr" id="f2"><div class="fl">İsim</div><div class="fi" id="fi2"><span>Yıldız</span></div><div class="fb s">metin · string</div></div>
+      <div class="ferr" id="ferr">✕ Burası sayı bekliyor</div>
+    </div>
+    <div class="code tc" id="tc"><div class="bar"><i></i><i></i><i></i><span>kayit.ts</span></div><span class="ln">yas:  <span class="ty">number</span>  <span class="cm">// tip: sayı</span></span><span class="ln">isim: <span class="ty">string</span>  <span class="cm">// tip: metin</span></span><span class="ln" id="tcL3">yas = <span id="tcV">"yirmi"</span></span></div>
+    <div class="msg bad" id="tcE">error: "yirmi" bir sayı değil<br><span class="dim2">kayit.ts · satır 3 · string ≠ number</span></div>
+  </div>
+
+  <!-- S10b hata nerede yakalanır -->
+  <div id="s10b" class="scn">
+    <div class="t10b"><span>Kod daha çalışmadan</span><span class="acc">hata verir.</span></div>
+    <div class="lane" id="ln1"><div class="lk mono">Tipli dil <span class="dim2">· TypeScript · Go · Rust</span></div>
+      <div class="lsteps"><div class="ls">Yaz</div><div class="ls" id="ls1d">Derle</div><div class="ls">Çalıştır</div><div class="ls">Kullanıcı</div></div>
+      <div class="ball" id="ball1"></div><div class="lr ok" id="lr1">✕ Hata derlemede yakalandı · kullanıcı görmedi</div></div>
+    <div class="lane" id="ln2"><div class="lk mono">Tipsiz <span class="dim2">· JavaScript</span></div>
+      <div class="lsteps"><div class="ls">Yaz</div><div class="ls">Derle</div><div class="ls">Çalıştır</div><div class="ls" id="ls2u">Kullanıcı</div></div>
+      <div class="ball" id="ball2"></div><div class="lr bad" id="lr2">💥 Hata kullanıcının ekranında patladı</div></div>
+  </div>
+
+  <!-- S11 Go / Rust -->
+  <div id="s11" class="scn">
+    <div class="kicker k11">Listedeki ortak nokta</div>
+    <div class="t11">Hepsi <span class="acc">Go</span> ya da <span class="acc">Rust.</span></div>
+    <div class="gt" id="gGo"><div id="lgGo"></div><div class="tn">Go</div><div class="gc mono" id="gcGo">1 şirket</div></div>
+    <div class="gt" id="gRs"><div id="lgRs"></div><div class="tn">Rust</div><div class="gc mono" id="gcRs">5 şirket</div></div>
+    <div id="fly"></div>
+    <div class="ch11"><span class="chip" id="g0">✓ Derlenen</span><span class="chip" id="g1">✓ Tipleri sıkı kontrol edilen</span></div>
+  </div>
+
+  <!-- S12 ajan ⇄ derleyici -->
+  <div id="s12" class="scn">
+    <div class="kicker k12">Yapay zekâ <span class="acc">⇄</span> derleyici</div>
+    <div class="code" id="code"><div class="bar"><i></i><i></i><i></i><span>src/total.rs</span></div><span class="ln"><span class="kw">fn</span> total(items: &amp;[Item]) -&gt; <span class="ty">u32</span> {</span><span class="ln">    <span class="kw">let mut</span> sum: <span class="ty">u32</span> = 0;</span><span class="ln" id="l3">    sum += <span id="l3a">items.len()</span>;</span><span class="ln">    sum</span><span class="ln">}</span></div>
+    <div class="try mono" id="try"></div>
+    <div class="msg bad" id="mBad">error[E0308]: türler uyuşmuyor<br><span class="dim2">satır 3 · beklenen u32, bulunan usize</span></div>
+    <div class="msg good" id="mOk">✓ derlendi · ajan satır 3'ü düzeltti</div>
+    <div id="loop">
+      <div class="node" id="nA"><i class="spark acc"></i><div class="nm">Ajan</div><div class="rl">yazar · düzeltir</div></div>
+      <div class="node" id="nC"><div id="lgC"></div><div class="nm">Derleyici</div><div class="rl">hatayı söyler</div></div>
+      <svg class="wires" width="1080" height="320" viewBox="0 0 1080 320"><path id="la" d="M420 70 C 500 0, 580 0, 660 70"/><path id="lb" d="M660 200 C 580 270, 500 270, 420 200"/></svg>
+      <div class="dotp" id="d1"></div>
+    </div>
+  </div>
+
+  <!-- yüz kartı -->
+  <div id="fcW" class="fcard"><div class="fc"><img id="fimg" alt=""><div class="tag" id="fTag"></div></div></div>
+  <div id="badges"></div>
+
+  <div id="cap" class="cap v2"></div>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="../shared/engine.js"></script>
+<script src="../shared/kit.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

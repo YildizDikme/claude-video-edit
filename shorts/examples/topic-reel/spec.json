@@ -1,0 +1,121 @@
+{
+ "source": "sirketler",
+ "segs": [
+  {
+   "id": "h",
+   "a": 31.845,
+   "b": 38.0,
+   "exact": true,
+   "fi": 0.01
+  },
+  {
+   "id": "a1",
+   "a": 0.0,
+   "b": 31.48,
+   "exact": true
+  },
+  {
+   "id": "b1",
+   "a": 40.5,
+   "b": 43.96,
+   "exact": true
+  },
+  {
+   "id": "b2",
+   "a": 44.08,
+   "b": 45.38
+  },
+  {
+   "id": "b3",
+   "a": 48.4,
+   "b": 61.56
+  },
+  {
+   "id": "c1",
+   "a": 66.64,
+   "b": 72.14
+  },
+  {
+   "id": "c2",
+   "a": 75.1,
+   "b": 85.28,
+   "exact": true
+  }
+ ],
+ "tail": 4.0,
+ "layers": {
+  "face": {
+   "crop": [
+    380,
+    0,
+    1800,
+    1440
+   ],
+   "scale": 0.625,
+   "q": 3,
+   "segs": [
+    "h",
+    "a1",
+    "b1",
+    "c2"
+   ]
+  }
+ },
+ "stills": {
+  "avatar": {
+   "t": 40.0,
+   "crop": [
+    880,
+    120,
+    800,
+    800
+   ],
+   "scale": 0.3
+  }
+ },
+ "fix": {
+  "değerleyicisini": "derleyicisini",
+  "değerleyici": "derleyici",
+  "değerlemiyor": "derlemiyor",
+  "değerleme": "derleme",
+  "RAS": "Rust",
+  "RAS'ta": "Rust'ta",
+  "RAS'la": "Rust'la",
+  "RAS'lı": "Rust'ı",
+  "RAS'ı": "Rust'ı",
+  "RAS'a": "Rust'a",
+  "RASP": "Rust",
+  "rasta": "Rust'a",
+  "Coopilot'un": "Copilot'un",
+  "kodeksini": "Codex'ini",
+  "Cloudware": "Cloudflare",
+  "Cloudware'den": "Cloudflare'den",
+  "Cloudware'in": "Cloudflare'in",
+  "Cloud'u": "Claude'u",
+  "Google'da": "Google da",
+  "açılıyordu": "çalışıyordu",
+  "TBSC++": "C ve C++"
+ },
+ "fixSeq": [
+  [
+   "ve not gerektiren",
+   "ve Node gerektiren"
+  ],
+  [
+   "Ve bana belki",
+   "Ve Bun, belki"
+  ],
+  [
+   "Dave Jobscanner",
+   "DevJobsScanner"
+  ],
+  [
+   "iş yüzünden",
+   "dil yüzünden"
+  ],
+  [
+   "birisinde donanım",
+   "birisi de donanım"
+  ]
+ ]
+}

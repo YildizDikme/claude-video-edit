@@ -1,6 +1,6 @@
 ---
 name: video-edit
-description: Edit talking-head, tutorial, explainer and Short videos with Claude Code. Word-accurate cuts from raw takes, motion graphics built as HTML + GSAP (optionally three.js) pages locked to the spoken words, sound effects synthesized in Python, honest loudness handling and frame-exact rendering. On first use it asks for the creator's name, colours, logo and preferences and remembers them for every later video. Use when the user wants to cut raw footage, remove retakes and pauses, add animated cards or chapters, add or design sound effects, fix loudness, or render a final edit.
+description: Edit talking-head, tutorial, explainer and Short videos with Claude Code. Word-accurate cuts from raw takes, motion graphics built as HTML + GSAP (optionally three.js) pages locked to the spoken words, sound effects synthesized in Python, honest loudness handling and frame-exact rendering. On first use it asks for the creator's name, colours, logo and preferences and remembers them for every later video. Use when the user wants to cut raw footage, remove retakes and pauses, add animated cards or chapters, add or design sound effects, fix loudness, or render a final edit — and when they want Instagram Reels / TikToks / YouTube Shorts cut from one of their long videos (a YouTube link or a file): then follow shorts/SHORTS.md.
 ---
 
 # Video edit
@@ -14,6 +14,22 @@ This skill turns raw footage into a finished edit together with a human editor. 
 - **The first pass is never the final edit.** Work stage by stage, hand over a preview after each stage, and expect corrections. Most good results come from short review loops, not from one long autonomous run.
 - **Sync by construction, not by ear.** Animations and sound effects are triggered from the same timeline clock, and that clock is derived from the measured word times. That is how effects land on the picture without you hearing them.
 - **Be creative, on purpose.** Every visual should help the viewer understand, and nothing should look like a template. See "Creative direction" below.
+
+## Two different jobs: decide which one first
+
+| | Long video (YouTube edit) | Reels / Shorts from a long video |
+|---|---|---|
+| Input | raw takes (`src/*.mov`) | the finished long video, plus raw camera files when they exist |
+| The work | cut and join the raw takes: drop retakes, false starts, breaks; word-accurate cuts in the script's order | pull one idea out of the long video and make a stranger stop: hook first, then the idea told with animation |
+| Order | the script's order | **the hook comes first**; sentences may be reordered |
+| Who carries the picture | the speaker; cards help | **the animations**; the face appears only in a few beats |
+| Workflow | this file, "The workflow" below | `shorts/SHORTS.md` |
+
+Never carry one job's rules into the other: a long edit does not get a reel's hook and dense animation, and a reel is not a raw-take cut.
+
+## Reels and Shorts from a long video
+
+When the request is to turn an existing long video (a YouTube link or a finished file) into vertical reels, do not use the long-form workflow below. Read `shorts/SHORTS.md` and `shorts/taste.md`, then follow that workflow: watch and transcribe the whole video, find every standalone idea, write each reel's script from the creator's own sentences with the strongest line first, cut on measured silence, verify every join, build the scene with `shorts/engine` (a giant hook title from frame 0, one explanatory animation per sentence, a medium-shot face card that follows the face, a channel end card), watch the render, and deliver the reels with an edit report and a posting plan.
 
 ## Paths
 

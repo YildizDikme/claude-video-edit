@@ -1,6 +1,6 @@
 # claude-video-edit
 
-A Claude Code skill that edits talking-head, tutorial, explainer and Short videos together with you: word-accurate cuts, motion graphics locked to your words, sound effects made from math, honest loudness, frame-exact 4K renders.
+A Claude Code skill that edits talking-head, tutorial, explainer and Short videos together with you: word-accurate cuts, motion graphics locked to your words, sound effects made from math, honest loudness, frame-exact 4K renders. It also turns a finished long video into vertical reels that open on a hook and tell the idea with animation.
 
 ![Claude can't hear sound: the waveform of the sentence being spoken, measured live](docs/images/hero.jpg)
 
@@ -49,7 +49,20 @@ Then just say what you want, for example:
 
 > This is a Short. Tight cuts, captions on, more energetic graphics.
 
+> Make Instagram reels from https://youtu.be/… : as many as the video has ideas.
+
 **4. The first time, Claude gets to know you.** It asks a few questions in one message (your name, your colours, your logo, your usual videos, sound effects or not) and remembers the answers for every later video. See [It remembers you](#it-remembers-you).
+
+## Two different jobs
+
+| | Long video (YouTube edit) | Reels / Shorts from a long video |
+|---|---|---|
+| You give | raw takes in `src/` | the finished long video (a link or the file), plus raw camera files if you have them |
+| Claude does | cuts and joins the raw takes: retakes, false starts and breaks out, every cut on a word edge, in your script's order | pulls each idea out of the long video: your strongest line first, a giant hook title from the first frame, the idea told with animation |
+| On screen | you, with cards that help | animations carry the reel; your face shows in a few beats |
+| Workflow | [`SKILL.md`](SKILL.md) | [`shorts/SHORTS.md`](shorts/SHORTS.md) |
+
+Claude decides which one you asked for first, and never mixes their rules.
 
 ## How a session goes
 
@@ -86,6 +99,23 @@ On the first run Claude asks, in one message: your name and role for the lower t
 
 When you give a rule meant for all your videos ("no sound on transitions", "always deliver 4K"), Claude adds it to the profile and tells you. The profile stays on your computer; it is never part of a project or a repository. You can open and edit it any time.
 
+## Shorts from a long video
+
+![Six frames of one reel: the hook, a company told with its own animation, a real chart, a concept demo, where a bug is caught, the channel end card](docs/images/reel.jpg)
+
+Give Claude a link to your long video (or the file) and ask for reels. It watches the whole video, transcribes it, finds every idea that stands on its own, and cuts one vertical reel per idea from your own sentences: a double hook (a giant title on screen from the first frame, and your strongest line moved to the start of the audio), the idea told with one word-synced animation per sentence (logos, counters, code, real charts, concept demos), your face as a medium shot that follows you, captions, sound effects, and an end card with your channel (avatar, subscribers, a Subscribe button that gets pressed). It downloads only the 4K ranges it needs, checks every cut by re-transcribing it, and watches the finished reel before handing it over, with an edit report and a posting plan.
+
+> Make Instagram reels from https://youtu.be/… : as many as the video has ideas. Start each one with a hook, support it with animations.
+
+Every reel follows the same formula, whatever the topic:
+
+- **A double hook.** A giant title is readable on the first frame, and the audio opens on your strongest sentence, usually a question everyone shares. A news story or an example comes right after it as the proof, joined by your own bridge line.
+- **One animation per sentence**, locked to the spoken word: logo strips that count 1/6 … 6/6, "moved from X to Y" chips, speed races, code that rewrites itself into another language, real charts wiped in, big counters, stamps, a small demo that explains a term to someone who never heard it. Real evidence beats invented examples, and nothing illustrative goes on screen without saying so.
+- **Your face as a medium shot**, tracked so you stay centred (Apple Vision), shown in the hook, once in the middle and at the end. If the long video only has a camera bubble, Claude looks for your raw camera files and finds the right moments by sound.
+- **An end card with your channel**: avatar, name, subscriber count counting up, a Subscribe button that gets pressed. The numbers come from your profile.
+
+The workflow is in [`shorts/SHORTS.md`](shorts/SHORTS.md); the taste it applies (what was approved and rejected in real reviews) is in [`shorts/taste.md`](shorts/taste.md); complete reels are in [`shorts/examples/topic-reel`](shorts/examples/topic-reel) (the default formula) and [`shorts/examples/web-reel`](shorts/examples/web-reel) (a website reel). Sound effects come from Mixkit's free library and are downloaded to your machine by `shorts/tools/sfx_fetch.py` (the licence does not allow redistributing the files).
+
 ## Creative, with purpose
 
 The skill tells Claude to explain, not decorate: draw the abstract idea, show a small "what is this" box for tools the viewer may not know, use the video's own measured data and your real screenshots, show mistakes with the real before and after, and vary the form instead of pasting the same card. Videos are split into chapters by meaning, with titles that say what the viewer gets.
@@ -121,6 +151,11 @@ reference/profile.md  the creator profile Claude writes on the first run and rea
 reference/edl.md      the edit-list format
 scripts/              transcribe, cuts, build, verify, loudness, sfx, mix (Python) · render, audit (Node)
 template/             a scene page: engine, glass-card styles, chapter veils, transitions, demo beats
+shorts/SHORTS.md      reels from a long video: ideas, hooks, cuts, layout, checks, delivery
+shorts/taste.md       the reel taste learned from real reviews (approved / rejected)
+shorts/engine/        1080×1920 reel engine: word clock, frame layers, captions, motion kit, web-panel layout
+shorts/tools/         fetch (YouTube ranges), clipcheck, bubtrack + facetrack (camera circle), facecard + faces.swift (face card tracking), camalign (find pieces in raw camera files), prep, joins, sheet, sitecap, render, mix, sfx_fetch
+shorts/examples/      complete reels: topic-reel (hook + animation formula), web-reel (website reel)
 docs/images/          the pictures in this README
 ```
 
@@ -131,7 +166,8 @@ docs/images/          the pictures in this README
 | Educational / explainer | calm, clear diagrams, slow camera, three.js only when it explains | none, or only where a sound is the subject | natural |
 | Talk | few long-lasting cards, never over the face | none by default | natural or tight |
 | Tutorial | zoom into the screen, highlight frames, steps | optional soft clicks | natural |
-| Short | bigger, faster, hook in 2 s, captions | allowed, under the voice | tight |
+| Short (from raw takes) | bigger, faster, hook in 2 s, captions | allowed, under the voice | tight |
+| Reel from a long video | giant hook title from frame 0, one animation per sentence, medium-shot face card (see `shorts/`) | yes, under the voice | on measured silence |
 
 ## Limits
 
@@ -140,6 +176,7 @@ docs/images/          the pictures in this README
 - It is made for talking-head, tutorial, screen-recording and Short videos. Colour grading, multi-camera edits and music videos are not covered.
 - Long videos take time and tokens. On a smaller plan, work chapter by chapter.
 - Rendering through a browser is slow, about 10 fps per worker at 1080p. Use several workers for long videos.
+- Face tracking for reels uses Apple Vision (macOS). Elsewhere, set the face card's position by hand.
 
 ## License
 
@@ -149,7 +186,7 @@ MIT. See `LICENSE`.
 
 ## Türkçe
 
-Konuşma, eğitim, ekran kaydı ve Short videolarını sizinle birlikte editleyen bir Claude Code skill'i: kelime sınırından kesim, sözlerinize kilitli animasyonlar, matematikten üretilen ses efektleri, doğru ses seviyesi ve kare kare 4K render.
+Konuşma, eğitim, ekran kaydı ve Short videolarını sizinle birlikte editleyen bir Claude Code skill'i: kelime sınırından kesim, sözlerinize kilitli animasyonlar, matematikten üretilen ses efektleri, doğru ses seviyesi ve kare kare 4K render. Bitmiş bir uzun videodan da hook ile açılan, fikri animasyonla anlatan dikey Reels'ler çıkarır.
 
 > **Bu repo iyi edit yapmayı mümkün kılıyor, sizin yerinize yapmıyor.**
 > Asıl güç hâlâ sizde: gözünüz, notlarınız, zevkiniz. Claude hızlı keser, ölçer ve kurar; siz izler, not verir ve karar verirsiniz.
@@ -188,9 +225,16 @@ mkdir videom && cd videom && mkdir src
 claude
 ```
 
-Sonra ne istediğinizi söyleyin. Örneğin: "src içindeki klipleri 10 dakikalık bir eğitim videosuna çevir. Tekrarları ve duraksamaları kes, bölüm öner, animasyonlar sakin olsun, efekt koyma."
+Sonra ne istediğinizi söyleyin. Örneğin: "src içindeki klipleri 10 dakikalık bir eğitim videosuna çevir. Tekrarları ve duraksamaları kes, bölüm öner, animasyonlar sakin olsun, efekt koyma." Ya da: "https://youtu.be/… videomdan çıkarabildiğin kadar Reels çıkar, hepsi hook ile başlasın, animasyonlarla destekle."
 
 **4. İlk seferde Claude sizi tanır.** Tek mesajda birkaç soru sorar (adınız, renkleriniz, logonuz, genelde çektiğiniz videolar, ses efekti isteyip istemediğiniz) ve cevapları sonraki bütün videolar için hatırlar.
+
+### İki ayrı iş
+
+- **Uzun video (YouTube editi):** Ham çekimleri `src/` içine koyarsınız. Claude tekrarları, yarım cümleleri ve araları çıkarıp çekimleri kelime sınırından keserek senaryo sırasıyla birleştirir. Ekranda siz varsınız, kartlar yardımcıdır.
+- **Uzun videodan Reels/Shorts:** Bitmiş uzun videoyu (link ya da dosya) verirsiniz. Claude her fikri ayrı bir dikey videoya çevirir: en güçlü cümleniz başa alınır, ilk karede ekranın üstünde dev bir hook yazısı olur, fikir animasyonlarla anlatılır, yüzünüz birkaç anda görünür.
+
+Claude önce hangisini istediğinizi ayırır, iki işin kurallarını birbirine karıştırmaz.
 
 ### Bir çalışma nasıl ilerler
 
@@ -223,11 +267,25 @@ Bu skill sesle ilgili her şeyi ölçerek yapar: Whisper kelime zamanları, 10 m
 - **Ses varsayılan olarak işlenmez.** Gürültü azaltma, EQ ya da kompresör yok, sadece doğrusal kazanç var. Boğuk sesin en sık sebebi bu filtreler.
 - **Her aşamayı bir insan kontrol eder.** Kırpılmış kelimede ve efekt seviyesinde son karar sizin kulağınız.
 
+### Uzun videodan Short'lar
+
+Claude'a uzun videonuzun linkini (ya da dosyasını) verip Reels isteyin. Videoyu baştan sona izler, yazıya döker, kendi başına anlatılabilecek her fikri bulur ve her fikir için sizin cümlelerinizden bir dikey video kurgular. Konu ne olursa olsun formül aynıdır:
+
+- **Çift hook:** İlk karede ekranın üstünde dev bir başlık okunur, ses de en güçlü cümlenizle açılır (genelde herkesi ilgilendiren bir soru). Haber ya da örnek, sizin kendi köprü cümlenizle hemen ardından kanıt olarak gelir.
+- **Her cümleye bir animasyon,** söylenen kelimeye kilitli: 1/6 … 6/6 sayan logo şeridi, "X'ten Y'ye geçti" çipleri, hız yarışı, başka dile dönüşen kod, açılan gerçek grafikler, büyük sayaçlar, damgalar, bir terimi hiç duymamış birine anlatan küçük örnekler. Uydurma sayı yoktur, temsili olan ekranda belirtilir.
+- **Yüzünüz orta planda,** Apple Vision ile takip edilip ortalanır. Hook'ta, ortada bir kez ve sonda görünür. Uzun videoda sadece kamera balonu varsa Claude ham kamera kayıtlarınızı arar ve doğru anı sesten bulur.
+- **Kanal kartıyla kapanış:** profil fotoğrafınız, adınız, sayarak gelen abone sayınız ve basılan bir Abone ol düğmesi. Sayılar profilinizden gelir.
+
+Yalnızca gereken 4K aralıkları indirir, her kesimi ölçerek kontrol eder ve teslim etmeden önce videoyu baştan sona izler; kurgu raporu, paylaşım planı ve paylaşım sırasına dizilmiş dosyalarla birlikte verir.
+
+İş akışı [`shorts/SHORTS.md`](shorts/SHORTS.md), uyguladığı zevk (gerçek incelemelerde onaylanan ve reddedilenler) [`shorts/taste.md`](shorts/taste.md), tam bir örnek [`shorts/examples/topic-reel`](shorts/examples/topic-reel) içinde. Ses efektleri Mixkit'in ücretsiz kütüphanesinden `shorts/tools/sfx_fetch.py` ile sizin bilgisayarınıza indirilir (lisans dosyaların dağıtılmasına izin vermiyor).
+
 ### Sınırlar
 
 - Claude zevki, duyguyu ya da bir sesin "güzel olup olmadığını" yargılayamaz. İşaretlenen her birleşimi ve her efekt seviyesini dinleyin.
 - Whisper isimlerde ve teknik kelimelerde hata yapar. Dökümü kontrol edin.
 - Konuşma, eğitim, ekran kaydı ve Short videoları için yapıldı. Renk düzeltme, çok kameralı kurgu ve müzik videoları kapsamında değil.
 - Uzun videolar zaman ve token ister. Küçük bir pakette bölüm bölüm çalışın.
+- Reels'teki yüz takibi Apple Vision kullanır (macOS). Diğer sistemlerde yüz kartının yerini elle verin.
 
 Lisans: MIT.
