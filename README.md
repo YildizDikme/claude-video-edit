@@ -7,6 +7,8 @@ A Claude Code skill that edits talking-head, tutorial, explainer and Short video
 > **This repo makes good edits possible. It does not make them for you.**
 > The real power is still yours: your eye, your notes, your taste. Claude cuts, measures and builds fast. You watch, give notes and decide.
 
+▶ **Video (Turkish):** [how Claude edits my videos, with a live edit using this repo](https://youtu.be/YsBLOjneHpU)
+
 [Türkçe açıklama aşağıda](#türkçe).
 
 ## Quick start
